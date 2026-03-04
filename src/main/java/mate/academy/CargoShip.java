@@ -14,12 +14,26 @@ public class CargoShip extends Spaceship {
     }
 
     @Override
-    public void prinSpecs() {
+    public void printSpecs() {
+        System.out.println("Тип космічного корабля: " + getFraction() + " несе максимальну вагу "
+                + getTonnage() + "тон. Його підйомна сила: " + calculateFirepower());
 
     }
 
     @Override
     public int calculateFirepower() {
-        return 0;
+        if (tonnage > 50 && tonnage < 100) {
+            return 3;
+        } else if (tonnage > 25 && tonnage < 49) {
+            return 2;
+        } else if (tonnage > 0 && tonnage < 24) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public int getTonnage() {
+        return tonnage;
     }
 }

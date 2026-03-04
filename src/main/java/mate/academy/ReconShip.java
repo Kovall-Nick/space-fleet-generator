@@ -14,12 +14,25 @@ public class ReconShip extends Spaceship {
     }
 
     @Override
-    public void prinSpecs() {
-
+    public void printSpecs() {
+        System.out.println("Тип космічного корабля: " + getFraction() + " розвиває швидкість "
+                + getMaxSpeed() + "км/с. Його прискорення має рівень: " + calculateFirepower());
     }
 
     @Override
     public int calculateFirepower() {
-        return 0;
+        if (maxSpeed > 50 && maxSpeed < 100) {
+            return 3;
+        } else if (maxSpeed > 25 && maxSpeed < 49) {
+            return 2;
+        } else if (maxSpeed > 0 && maxSpeed < 24) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public int getMaxSpeed() {
+        return maxSpeed;
     }
 }

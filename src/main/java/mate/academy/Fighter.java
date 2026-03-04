@@ -14,12 +14,25 @@ public class Fighter extends Spaceship {
     }
 
     @Override
-    public void prinSpecs() {
-
+    public void printSpecs() {
+        System.out.println("Тип космічного корабля: " + getFraction() + " на борту має "
+                + getMissileCount() + " ракет. Його бойова міць: " + calculateFirepower());
     }
 
     @Override
     public int calculateFirepower() {
-        return 0;
+        if (missileCount > 50 && missileCount < 100) {
+            return 3;
+        } else if (missileCount > 25 && missileCount < 49) {
+            return 2;
+        } else if (missileCount > 0 && missileCount < 24) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public int getMissileCount() {
+        return missileCount;
     }
 }
