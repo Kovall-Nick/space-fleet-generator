@@ -1,13 +1,13 @@
 package mate.academy;
 
 public abstract class Spaceship implements Displayable, FirepowerProvider {
-    private String fraction;
+    private String faction;
 
     public Spaceship(String fraction) {
-        this.fraction = fraction;
+        this.faction = fraction;
     }
 
-    public String getFraction() {
-        return fraction;
+    public String getFaction() {
+        return faction;
     }
 }

@@ -15,18 +15,18 @@ public class Cruiser extends Spaceship {
 
     @Override
     public void printSpecs() {
-        System.out.println("Тип космічного корабля: " + getFraction() + " має рівеь броні "
+        System.out.println("Тип космічного корабля: " + getFaction() + " має рівеь броні "
                 + getShieldCapacity() + "дм. Його захисну міць: " + calculateFirepower());
 
     }
 
     @Override
     public int calculateFirepower() {
-        if (shieldCapacity > 50 && shieldCapacity < 100) {
+        if (shieldCapacity >= 50 && shieldCapacity <= 100) {
             return 3;
-        } else if (shieldCapacity > 25 && shieldCapacity < 49) {
+        } else if (shieldCapacity >= 25 && shieldCapacity <= 49) {
             return 2;
-        } else if (shieldCapacity > 0 && shieldCapacity < 24) {
+        } else if (shieldCapacity >= 0 && shieldCapacity <= 24) {
             return 1;
         } else {
             return 0;
